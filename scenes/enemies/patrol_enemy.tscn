@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scenes/enemies/PatrolEnemy.cs" id="1_patrol"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_patrol"]
+radius = 16.0
+
+[node name="PatrolEnemy" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_patrol")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_patrol")
+
+[node name="FloorRayCast" type="RayCast2D" parent="."]
+position = Vector2(-16, 0)
+target_position = Vector2(0, 24)
+
+[node name="WallRayCast" type="RayCast2D" parent="."]
+target_position = Vector2(-22, 0)

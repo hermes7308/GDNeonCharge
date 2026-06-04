@@ -1,0 +1,133 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="1_player"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/patrol_enemy.tscn" id="2_patrol"]
+[ext_resource type="PackedScene" path="res://scenes/items/coin.tscn" id="3_coin"]
+[ext_resource type="PackedScene" path="res://scenes/items/battery.tscn" id="4_battery"]
+[ext_resource type="PackedScene" path="res://scenes/items/portal.tscn" id="5_portal"]
+[ext_resource type="PackedScene" path="res://scenes/environment/spikes.tscn" id="6_spikes"]
+[ext_resource type="PackedScene" path="res://scenes/environment/moving_platform.tscn" id="7_platform"]
+[ext_resource type="Script" path="res://scenes/environment/Killzone.cs" id="8_killzone"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="9_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="10_pause"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_killzone"]
+size = Vector2(3000, 50)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground1"]
+size = Vector2(400, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground2"]
+size = Vector2(200, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground3"]
+size = Vector2(500, 40)
+
+[sub_resource type="Curve2D" id="Curve2D_l1_plat"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 140, -60)
+}
+
+[node name="Level_01" type="Node2D"]
+
+[node name="Background" type="ColorRect" parent="."]
+z_index = -10
+custom_minimum_size = Vector2(3000, 1500)
+offset_left = -500.0
+offset_top = -500.0
+offset_right = 2500.0
+offset_bottom = 1000.0
+color = Color(0.024, 0.024, 0.039, 1)
+
+[node name="HUD" parent="." instance=ExtResource("9_hud")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("10_pause")]
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+position = Vector2(100, 370)
+
+[node name="Killzone" type="Area2D" parent="."]
+position = Vector2(800, 720)
+collision_mask = 2
+script = ExtResource("8_killzone")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone"]
+shape = SubResource("RectangleShape2D_killzone")
+
+[node name="Terrain" type="Node2D" parent="."]
+
+[node name="Ground1" type="StaticBody2D" parent="Terrain"]
+position = Vector2(200, 430)
+collision_mask = 0
+
+[node name="ColorRect" type="ColorRect" parent="Terrain/Ground1"]
+offset_left = -200.0
+offset_top = -20.0
+offset_right = 200.0
+offset_bottom = 20.0
+color = Color(0.082, 0.098, 0.157, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/Ground1"]
+shape = SubResource("RectangleShape2D_ground1")
+
+[node name="Ground2" type="StaticBody2D" parent="Terrain"]
+position = Vector2(580, 350)
+collision_mask = 0
+
+[node name="ColorRect" type="ColorRect" parent="Terrain/Ground2"]
+offset_left = -100.0
+offset_top = -15.0
+offset_right = 100.0
+offset_bottom = 15.0
+color = Color(0.082, 0.098, 0.157, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/Ground2"]
+shape = SubResource("RectangleShape2D_ground2")
+
+[node name="Ground3" type="StaticBody2D" parent="Terrain"]
+position = Vector2(1050, 430)
+collision_mask = 0
+
+[node name="ColorRect" type="ColorRect" parent="Terrain/Ground3"]
+offset_left = -250.0
+offset_top = -20.0
+offset_right = 250.0
+offset_bottom = 20.0
+color = Color(0.082, 0.098, 0.157, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/Ground3"]
+shape = SubResource("RectangleShape2D_ground3")
+
+[node name="Hazards" type="Node2D" parent="."]
+
+[node name="Spikes" parent="Hazards" instance=ExtResource("6_spikes")]
+position = Vector2(260, 410)
+
+[node name="Gimmicks" type="Node2D" parent="."]
+
+[node name="MovingPlatform" parent="Gimmicks" instance=ExtResource("7_platform")]
+position = Vector2(700, 310)
+curve = SubResource("Curve2D_l1_plat")
+speed = 100.0
+
+[node name="Collectibles" type="Node2D" parent="."]
+
+[node name="Coin1" parent="Collectibles" instance=ExtResource("3_coin")]
+position = Vector2(520, 300)
+
+[node name="Coin2" parent="Collectibles" instance=ExtResource("3_coin")]
+position = Vector2(580, 300)
+
+[node name="Coin3" parent="Collectibles" instance=ExtResource("3_coin")]
+position = Vector2(640, 300)
+
+[node name="Battery" parent="Collectibles" instance=ExtResource("4_battery")]
+position = Vector2(770, 200)
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="PatrolEnemy" parent="Enemies" instance=ExtResource("2_patrol")]
+position = Vector2(950, 390)
+
+[node name="Portal" parent="." instance=ExtResource("5_portal")]
+position = Vector2(1200, 410)

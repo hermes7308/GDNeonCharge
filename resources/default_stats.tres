@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="PlayerStats" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/PlayerStats.cs" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+Speed = 300.0
+Acceleration = 1500.0
+Friction = 1200.0
+JumpVelocity = -520.0
+GravityScale = 1.6
+DoubleJumpVelocity = -440.0
+WallSlideSpeed = 120.0
+WallJumpPush = 400.0
+WallJumpUp = -480.0
+DashSpeed = 700.0
+DashDuration = 0.15
+DashCooldown = 0.8
+ShootCooldown = 0.3
+BulletSpeed = 800.0
+BulletDamage = 1
